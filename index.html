@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gutenbergova Biblija</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #1a1a1a;
+            color: #cccccc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .content {
+            max-width: 800px;
+            padding: 40px;
+            text-align: justify;
+        }
+        h1 {
+            color: #ffcc00;
+            text-align: center;
+            font-weight: bold;
+        }
+        h2 {
+            color: #ffffff;
+            font-weight: bold;
+            font-style: italic;
+            margin-top: 40px;
+            text-align: center;
+        }
+        p {
+            line-height: 1.7;
+            font-size: 18px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        ul li {
+            list-style-type: disc;
+            margin-bottom: 5px;
+        }
+        ol li {
+            list-style-type: upper-alpha;
+            margin-bottom: 5px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        .italic {
+            font-style: italic;
+        }
+        .subscript {
+            vertical-align: sub;
+            font-size: smaller;
+        }
+        .superscript {
+            vertical-align: super;
+            font-size: smaller;
+        }
+        .float-box {
+            float: right;
+            width: 200px;
+            margin: 0 0 15px 15px;
+            padding: 10px;
+            background-color: #2a2a2a;
+            border: 1px solid #555;
+            font-size: 16px;
+        }
+        .clear {
+            clear: both;
+        }
+        .subscribe-box {
+            background-color: #2a2a2a;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #555;
+        }
+        .subscribe-box input[type="email"] {
+            padding: 5px;
+            width: 70%;
+            margin-right: 5px;
+            border: 1px solid #777;
+            background-color: #1a1a1a;
+            color: #fff;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .subscribe-box input[type="email"]:focus {
+            outline: none;
+            border-color: #ffcc00;
+            box-shadow: 0 0 6px rgba(255, 204, 0, 0.6);
+        }
+        .subscribe-box button {
+            padding: 5px 10px;
+            border: none;
+            background-color: #ffcc00;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .subscribe-box button:hover {
+            background-color: #e6b800;
+            transform: scale(1.05);
+        }
+        .subscribe-box button:active {
+            transform: scale(0.98);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+        th, td {
+            border: 1px solid #777;
+            padding: 8px;
+        }
+        thead {
+            background-color: #333;
+        }
+        input[placeholder] {
+            border-radius: 4px;
+        }
+        .content table td {
+            vertical-align: middle;
+        }
+        #info-box {
+            position: relative;
+            top: 8px;
+            background-color: #222;
+            border: 1px solid #555;
+            padding: 10px;
+            margin-top: 20px;
+            width: calc(100% - 40px);
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        #info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+        }
+        #info-box strong {
+            color: #ffcc00;
+        }
+        .content > h2 + #info-box {
+            text-align: left;
+        }
+        .meta-list {
+            display: block;
+            margin-top: 8px;
+            margin-bottom: 0;
+            padding-left: 18px;
+        }
+        .meta-list li {
+            margin-bottom: 4px;
+        }
+        .feature-image {
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #555;
+            transition: transform 0.4s ease;
+        }
+        .feature-image:hover {
+            transform: scale(1.02);
+        }
+        .video-box {
+            margin-top: 30px;
+        }
+        .video-box iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+        a {
+            color: #ffcc00;
+            text-decoration: underline;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        a:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        a:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content h2:nth-of-type(2) {
+            animation-name: fadeInUp;
+            animation-duration: 0.8s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: both;
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 20px;
+            }
+            .float-box {
+                float: none;
+                width: 100%;
+                margin: 10px 0;
+            }
+            .video-box iframe {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="content">
+    <h1>Gutenbergova Biblija</h1>
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Gutenberg_Bible.jpg" alt="Gutenbergova Biblija" class="feature-image">
+
+    <p>
+        Gutenbergova Biblija, tiskana oko <span class="highlight">1455. godine</span> u Mainzu, smatra se prvim velikim djelom izrađenim pomoću tiskarskog stroja s pokretnim slovima.
+        Johannes Gutenberg, njemački izumitelj, razvio je tehniku koja je omogućila bržu i precizniju reprodukciju pisanih tekstova.
+    </p>
+
+    <div class="float-box">
+        Najvažniji detalji:<br>
+        Godina: 1455<br>
+        Retci po stranici: 42<br>
+        Ukupno stranica: 1282
+    </div>
+
+    <p>
+        Prije ovog izuma, knjige su se izrađivale ručno, što je zahtijevalo mnogo vremena i bilo skupo. Tiskarski stroj omogućio je širenje znanja i obrazovanja širom Europe.
+    </p>
+
+    <h2>Povijesna važnost</h2>
+    <ul>
+        <li>Dostupnost knjiga široj javnosti</li>
+        <li>Povećanje pismenosti i obrazovanja</li>
+        <li>Širenje znanja i znanstvenih otkrića</li>
+    </ul>
+    <div class="clear"></div>
+
+    <h2>Struktura Biblije</h2>
+    <p>
+        Biblija je tiskana u dva volumena s ukupno oko <span class="highlight">1282 stranice</span> i <sub>42 retka</sub> po stranici.
+    </p>
+
+    <h2>Zanimljivosti</h2>
+    <ol>
+        <li>Početna slova bila su ručno oslikana</li>
+        <li>Izum tiska promijenio je društvo</li>
+        <li>Smatra se temeljem moderne civilizacije</li>
+    </ol>
+
+    <div class="subscribe-box">
+        <form>
+            <label for="email">Pretplatite se na novosti:</label><br>
+            <input type="email" id="email" name="email" placeholder="Unesite svoj email">
+            <button type="submit">Pošalji</button>
+        </form>
+    </div>
+
+    <div id="info-box">
+        <strong>Brzi podaci o primjerku:</strong>
+        <ul class="meta-list">
+            <li>Godina: 1455</li>
+            <li>Retaka po stranici: 42</li>
+            <li>Materijali: papir i pergament</li>
+            <li>Sačuvanih primjeraka: oko 49</li>
+        </ul>
+    </div>
+
+    <h2>Tablica o Gutenbergovoj Bibliji</h2>
+    <table>
+        <thead>
+            <tr>
+                <th colspan="3">Osnovni podaci</th>
+            </tr>
+            <tr>
+                <th>Kategorija</th>
+                <th>Vrijednost</th>
+                <th>Dodatno</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Godina tiskanja</td>
+                <td>1455</td>
+                <td rowspan="2">Pomična slova</td>
+            </tr>
+            <tr>
+                <td>Mjesto</td>
+                <td>Mainz</td>
+            </tr>
+            <tr>
+                <td>Broj primjeraka</td>
+                <td>49</td>
+                <td>Rijetko djelo</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="video-box">
+        <h2>Video o Gutenbergovoj Bibliji</h2>
+        <iframe src="https://www.youtube.com/embed/S_dI52bJp0U" allowfullscreen></iframe>
+    </div>
+
+    <p style="text-align:center; margin-top:10px;">
+        <a href="https://hr.wikipedia.org/wiki/Gutenbergova_Biblija" target="_blank">
+            Više o Gutenbergovoj Bibliji
+        </a>
+    </p>
+</div>
+</body>
+</html>
